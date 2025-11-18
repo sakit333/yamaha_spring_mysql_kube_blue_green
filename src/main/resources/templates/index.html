@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Yamaha Product App</title>
+
+    <!-- BOOTSTRAP -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+
+<!-- HEADER -->
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">Yamaha Product App</span>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <div class="card shadow p-4">
+        <h2 class="text-center fw-bold mb-4">Yamaha Product List</h2>
+
+        <a class="btn btn-primary mb-3" th:href="@{/products/add}">
+            Add New Product
+        </a>
+
+        <table class="table table-striped table-bordered">
+            <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Product</th>
+                <th>Price (₹)</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="p : ${products}">
+                <td th:text="${p.id}"></td>
+                <td th:text="${p.name}"></td>
+                <td th:text="${p.price}"></td>
+                <td>
+                    <a class="btn btn-warning btn-sm"
+                       th:href="@{'/products/edit/' + ${p.id}}">
+                        Edit
+                    </a>
+
+                    <a class="btn btn-danger btn-sm"
+                       th:href="@{'/products/delete/' + ${p.id}}">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="bg-dark text-white text-center mt-5 p-3">
+    Designed & Developed by DevOps Engineer <b>sak_shetty</b>
+</footer>
+
+</body>
+</html>

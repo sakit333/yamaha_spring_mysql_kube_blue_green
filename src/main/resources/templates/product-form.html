@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Product Form</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light">
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">Yamaha Product App</span>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <div class="card shadow p-4">
+
+        <h3 class="fw-bold mb-4">Product Form</h3>
+
+        <form th:action="@{/products/save}" th:object="${product}" method="post">
+
+            <input type="hidden" th:field="*{id}">
+
+            <div class="mb-3">
+                <label class="form-label">Product Name</label>
+                <input class="form-control" type="text" th:field="*{name}" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Price (₹)</label>
+                <input class="form-control" type="number" th:field="*{price}" required>
+            </div>
+
+            <button class="btn btn-success">Save</button>
+
+            <a class="btn btn-secondary" th:href="@{/}">
+                Back
+            </a>
+
+        </form>
+
+    </div>
+
+</div>
+
+<footer class="bg-dark text-white text-center mt-5 p-3">
+    Designed & Developed by DevOps Engineer <b>sak_shetty</b>
+</footer>
+
+</body>
+</html>
