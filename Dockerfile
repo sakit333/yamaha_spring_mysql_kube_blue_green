@@ -1,11 +1,21 @@
-FROM maven:3.9-eclipse-temurin-17 as builder
+# -------- Stage 1: Build the app --------
+FROM maven:3.9.6-eclipse-temurin-21 AS build
 WORKDIR /app
+
 COPY pom.xml .
 COPY src ./src
-RUN mvn -DskipTests package
 
-FROM eclipse-temurin:17-jre
+RUN mvn clean package -DskipTests
+
+# -------- Stage 2: Runtime Image --------
+FROM eclipse-temurin:21-jdk
 WORKDIR /app
-COPY --from=builder /app/target/*.jar app.jar
-EXPOSE 8080
+
+# Copy the JAR from build stage
+COPY --from=build /app/target/*.jar app.jar
+
+# Expose internal port
+EXPOSE 8088
+
+# Run Spring Boot app
 ENTRYPOINT ["java", "-jar", "app.jar"]

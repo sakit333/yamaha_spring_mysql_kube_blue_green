@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: yamaha-blue
+  namespace: sak_yamaha
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: yamaha
+      color: blue
+  template:
+    metadata:
+      labels:
+        app: yamaha
+        color: blue
+    spec:
+      containers:
+        - name: yamaha
+          image: sak/yamaha:latest   # will be replaced by script
+          ports:
+            - containerPort: 8088
+          env:
+            - name: DB_URL
+              value: "jdbc:mysql://mysql.sak_yamaha.svc.cluster.local:3306/yamaha"
+            - name: DB_USERNAME
+              value: "root"
+            - name: DB_PASSWORD
+              value: "1234"
